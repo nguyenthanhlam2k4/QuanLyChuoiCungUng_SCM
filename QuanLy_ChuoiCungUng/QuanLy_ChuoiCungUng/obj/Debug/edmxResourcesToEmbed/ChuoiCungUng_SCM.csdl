@@ -1,0 +1,357 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="QL_SCMModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="KhachHang">
+    <Key>
+      <PropertyRef Name="MaKH" />
+    </Key>
+    <Property Name="MaKH" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="HoTen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <Property Name="DienThoai" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="DiaChi" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="NhapXuatKhoes" Relationship="QL_SCMModel.FK_NhapXuatKho_ToTable" FromRole="KhachHang" ToRole="NhapXuatKho" />
+  </EntityType>
+  <EntityType Name="NhaCungCap">
+    <Key>
+      <PropertyRef Name="MaNCC" />
+    </Key>
+    <Property Name="MaNCC" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="TenNhaCC" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="DiaChi" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="DienThoai" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+    <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="SanPhams" Relationship="Self.FK_SanPham_ToTable" FromRole="NhaCungCap" ToRole="SanPham" />
+    <NavigationProperty Name="NhapXuatKhoes" Relationship="QL_SCMModel.FK_NhapXuatKho_ToTable_2" FromRole="NhaCungCap" ToRole="NhapXuatKho" />
+  </EntityType>
+  <EntityType Name="SanPham">
+    <Key>
+      <PropertyRef Name="MaSP" />
+    </Key>
+    <Property Name="MaSP" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="TenSP" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MaNCC" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="GiaNhap" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="GiaBan" Type="Decimal" Precision="18" Scale="2" />
+    <Property Name="DonVi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="HinhAnh" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="NhaCungCap" Relationship="Self.FK_SanPham_ToTable" FromRole="SanPham" ToRole="NhaCungCap" />
+    <NavigationProperty Name="ChiTietNXes" Relationship="QL_SCMModel.FK_ChiTietNX_SP" FromRole="SanPham" ToRole="ChiTietNX" />
+    <NavigationProperty Name="TonKhoes" Relationship="QL_SCMModel.FK__TonKho__MaSP__09746778" FromRole="SanPham" ToRole="TonKho" />
+    <NavigationProperty Name="NhapXuatKhoes" Relationship="QL_SCMModel.FK_NhapXuatKho_ToTable_1" FromRole="SanPham" ToRole="NhapXuatKho" />
+  </EntityType>
+  <Association Name="FK_SanPham_ToTable">
+    <End Role="NhaCungCap" Type="Self.NhaCungCap" Multiplicity="0..1" />
+    <End Role="SanPham" Type="Self.SanPham" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NhaCungCap">
+        <PropertyRef Name="MaNCC" />
+      </Principal>
+      <Dependent Role="SanPham">
+        <PropertyRef Name="MaNCC" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="QL_SCMEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="KhachHangs" EntityType="Self.KhachHang" />
+    <EntitySet Name="NhaCungCaps" EntityType="Self.NhaCungCap" />
+    <EntitySet Name="SanPhams" EntityType="Self.SanPham" />
+    <AssociationSet Name="FK_SanPham_ToTable" Association="Self.FK_SanPham_ToTable">
+      <End Role="NhaCungCap" EntitySet="NhaCungCaps" />
+      <End Role="SanPham" EntitySet="SanPhams" />
+    </AssociationSet>
+    <EntitySet Name="Khoes" EntityType="QL_SCMModel.Kho" />
+    <EntitySet Name="ChiTietNXes" EntityType="QL_SCMModel.ChiTietNX" />
+    <AssociationSet Name="FK_ChiTietNX_SP" Association="QL_SCMModel.FK_ChiTietNX_SP">
+      <End Role="SanPham" EntitySet="SanPhams" />
+      <End Role="ChiTietNX" EntitySet="ChiTietNXes" />
+    </AssociationSet>
+    <EntitySet Name="TonKhoes" EntityType="QL_SCMModel.TonKho" />
+    <AssociationSet Name="FK__TonKho__MaKho__0880433F" Association="QL_SCMModel.FK__TonKho__MaKho__0880433F">
+      <End Role="Kho" EntitySet="Khoes" />
+      <End Role="TonKho" EntitySet="TonKhoes" />
+    </AssociationSet>
+    <AssociationSet Name="FK__TonKho__MaSP__09746778" Association="QL_SCMModel.FK__TonKho__MaSP__09746778">
+      <End Role="SanPham" EntitySet="SanPhams" />
+      <End Role="TonKho" EntitySet="TonKhoes" />
+    </AssociationSet>
+    <EntitySet Name="NhapXuatKhoes" EntityType="QL_SCMModel.NhapXuatKho" />
+    <AssociationSet Name="FK_ChiTietNX_NX" Association="QL_SCMModel.FK_ChiTietNX_NX">
+      <End Role="NhapXuatKho" EntitySet="NhapXuatKhoes" />
+      <End Role="ChiTietNX" EntitySet="ChiTietNXes" />
+    </AssociationSet>
+    <AssociationSet Name="FK_NhapXuatKho_ToTable" Association="QL_SCMModel.FK_NhapXuatKho_ToTable">
+      <End Role="KhachHang" EntitySet="KhachHangs" />
+      <End Role="NhapXuatKho" EntitySet="NhapXuatKhoes" />
+    </AssociationSet>
+    <AssociationSet Name="FK_NX_Kho" Association="QL_SCMModel.FK_NX_Kho">
+      <End Role="Kho" EntitySet="Khoes" />
+      <End Role="NhapXuatKho" EntitySet="NhapXuatKhoes" />
+    </AssociationSet>
+    <AssociationSet Name="FK_NhapXuatKho_ToTable_2" Association="QL_SCMModel.FK_NhapXuatKho_ToTable_2">
+      <End Role="NhaCungCap" EntitySet="NhaCungCaps" />
+      <End Role="NhapXuatKho" EntitySet="NhapXuatKhoes" />
+    </AssociationSet>
+    <AssociationSet Name="FK_NhapXuatKho_ToTable_1" Association="QL_SCMModel.FK_NhapXuatKho_ToTable_1">
+      <End Role="SanPham" EntitySet="SanPhams" />
+      <End Role="NhapXuatKho" EntitySet="NhapXuatKhoes" />
+    </AssociationSet>
+    <EntitySet Name="DonViVanChuyens" EntityType="QL_SCMModel.DonViVanChuyen" />
+    <EntitySet Name="PhuongTiens" EntityType="QL_SCMModel.PhuongTien" />
+    <EntitySet Name="VanChuyens" EntityType="QL_SCMModel.VanChuyen" />
+    <AssociationSet Name="FK_PhuongTien_DV" Association="QL_SCMModel.FK_PhuongTien_DV">
+      <End Role="DonViVanChuyen" EntitySet="DonViVanChuyens" />
+      <End Role="PhuongTien" EntitySet="PhuongTiens" />
+    </AssociationSet>
+    <AssociationSet Name="FK_VanChuyen_DV" Association="QL_SCMModel.FK_VanChuyen_DV">
+      <End Role="DonViVanChuyen" EntitySet="DonViVanChuyens" />
+      <End Role="VanChuyen" EntitySet="VanChuyens" />
+    </AssociationSet>
+    <AssociationSet Name="FK_VanChuyen_NhapXuat" Association="QL_SCMModel.FK_VanChuyen_NhapXuat">
+      <End Role="NhapXuatKho" EntitySet="NhapXuatKhoes" />
+      <End Role="VanChuyen" EntitySet="VanChuyens" />
+    </AssociationSet>
+    <AssociationSet Name="FK_VanChuyen_PT" Association="QL_SCMModel.FK_VanChuyen_PT">
+      <End Role="PhuongTien" EntitySet="PhuongTiens" />
+      <End Role="VanChuyen" EntitySet="VanChuyens" />
+    </AssociationSet>
+  </EntityContainer>
+  <ComplexType Name="ComplexType1" />
+  <EntityType Name="Kho">
+    <Key>
+      <PropertyRef Name="MaKho" />
+    </Key>
+    <Property Name="MaKho" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="TenKho" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DiaChi" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="DienThoai" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+    <Property Name="NguoiQuanLy" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="TonKhoes" Relationship="QL_SCMModel.FK__TonKho__MaKho__0880433F" FromRole="Kho" ToRole="TonKho" />
+    <NavigationProperty Name="NhapXuatKhoes" Relationship="QL_SCMModel.FK_NX_Kho" FromRole="Kho" ToRole="NhapXuatKho" />
+  </EntityType>
+  <EntityType Name="ChiTietNX">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MaNX" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="MaSP" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="SoLuong" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="SanPham" Relationship="QL_SCMModel.FK_ChiTietNX_SP" FromRole="ChiTietNX" ToRole="SanPham" />
+    <NavigationProperty Name="NhapXuatKho" Relationship="QL_SCMModel.FK_ChiTietNX_NX" FromRole="ChiTietNX" ToRole="NhapXuatKho" />
+  </EntityType>
+  <Association Name="FK_ChiTietNX_SP">
+    <End Type="QL_SCMModel.SanPham" Role="SanPham" Multiplicity="1" />
+    <End Type="QL_SCMModel.ChiTietNX" Role="ChiTietNX" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SanPham">
+        <PropertyRef Name="MaSP" />
+      </Principal>
+      <Dependent Role="ChiTietNX">
+        <PropertyRef Name="MaSP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="TonKho">
+    <Key>
+      <PropertyRef Name="MaKho" />
+      <PropertyRef Name="MaSP" />
+    </Key>
+    <Property Name="MaKho" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="MaSP" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="MaNCC" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="SoLuong" Type="Int32" />
+    <Property Name="NgayCapNhat" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="Kho" Relationship="QL_SCMModel.FK__TonKho__MaKho__0880433F" FromRole="TonKho" ToRole="Kho" />
+    <NavigationProperty Name="SanPham" Relationship="QL_SCMModel.FK__TonKho__MaSP__09746778" FromRole="TonKho" ToRole="SanPham" />
+  </EntityType>
+  <Association Name="FK__TonKho__MaKho__0880433F">
+    <End Type="QL_SCMModel.Kho" Role="Kho" Multiplicity="1" />
+    <End Type="QL_SCMModel.TonKho" Role="TonKho" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Kho">
+        <PropertyRef Name="MaKho" />
+      </Principal>
+      <Dependent Role="TonKho">
+        <PropertyRef Name="MaKho" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__TonKho__MaSP__09746778">
+    <End Type="QL_SCMModel.SanPham" Role="SanPham" Multiplicity="1" />
+    <End Type="QL_SCMModel.TonKho" Role="TonKho" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SanPham">
+        <PropertyRef Name="MaSP" />
+      </Principal>
+      <Dependent Role="TonKho">
+        <PropertyRef Name="MaSP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="NhapXuatKho">
+    <Key>
+      <PropertyRef Name="MaNX" />
+    </Key>
+    <Property Name="MaNX" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="MaKho" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="NgayNX" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="LoaiNX" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="MaKH" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="MaSP" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="MaNCC" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="VanChuyen" Type="Boolean" />
+    <Property Name="DiaChiGiao" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="ChiTietNXes" Relationship="QL_SCMModel.FK_ChiTietNX_NX" FromRole="NhapXuatKho" ToRole="ChiTietNX" />
+    <NavigationProperty Name="KhachHang" Relationship="QL_SCMModel.FK_NhapXuatKho_ToTable" FromRole="NhapXuatKho" ToRole="KhachHang" />
+    <NavigationProperty Name="Kho" Relationship="QL_SCMModel.FK_NX_Kho" FromRole="NhapXuatKho" ToRole="Kho" />
+    <NavigationProperty Name="NhaCungCap" Relationship="QL_SCMModel.FK_NhapXuatKho_ToTable_2" FromRole="NhapXuatKho" ToRole="NhaCungCap" />
+    <NavigationProperty Name="SanPham" Relationship="QL_SCMModel.FK_NhapXuatKho_ToTable_1" FromRole="NhapXuatKho" ToRole="SanPham" />
+    <NavigationProperty Name="VanChuyens" Relationship="QL_SCMModel.FK_VanChuyen_NhapXuat" FromRole="NhapXuatKho" ToRole="VanChuyen" />
+  </EntityType>
+  <Association Name="FK_ChiTietNX_NX">
+    <End Type="QL_SCMModel.NhapXuatKho" Role="NhapXuatKho" Multiplicity="1" />
+    <End Type="QL_SCMModel.ChiTietNX" Role="ChiTietNX" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NhapXuatKho">
+        <PropertyRef Name="MaNX" />
+      </Principal>
+      <Dependent Role="ChiTietNX">
+        <PropertyRef Name="MaNX" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_NhapXuatKho_ToTable">
+    <End Type="QL_SCMModel.KhachHang" Role="KhachHang" Multiplicity="0..1" />
+    <End Type="QL_SCMModel.NhapXuatKho" Role="NhapXuatKho" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="KhachHang">
+        <PropertyRef Name="MaKH" />
+      </Principal>
+      <Dependent Role="NhapXuatKho">
+        <PropertyRef Name="MaKH" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_NX_Kho">
+    <End Type="QL_SCMModel.Kho" Role="Kho" Multiplicity="1" />
+    <End Type="QL_SCMModel.NhapXuatKho" Role="NhapXuatKho" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Kho">
+        <PropertyRef Name="MaKho" />
+      </Principal>
+      <Dependent Role="NhapXuatKho">
+        <PropertyRef Name="MaKho" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_NhapXuatKho_ToTable_2">
+    <End Type="QL_SCMModel.NhaCungCap" Role="NhaCungCap" Multiplicity="0..1" />
+    <End Type="QL_SCMModel.NhapXuatKho" Role="NhapXuatKho" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NhaCungCap">
+        <PropertyRef Name="MaNCC" />
+      </Principal>
+      <Dependent Role="NhapXuatKho">
+        <PropertyRef Name="MaNCC" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_NhapXuatKho_ToTable_1">
+    <End Type="QL_SCMModel.SanPham" Role="SanPham" Multiplicity="0..1" />
+    <End Type="QL_SCMModel.NhapXuatKho" Role="NhapXuatKho" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="SanPham">
+        <PropertyRef Name="MaSP" />
+      </Principal>
+      <Dependent Role="NhapXuatKho">
+        <PropertyRef Name="MaSP" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityType Name="DonViVanChuyen">
+    <Key>
+      <PropertyRef Name="MaDV" />
+    </Key>
+    <Property Name="MaDV" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="TenDV" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="DiaChi" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="SDT" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="PhuongTiens" Relationship="QL_SCMModel.FK_PhuongTien_DV" FromRole="DonViVanChuyen" ToRole="PhuongTien" />
+    <NavigationProperty Name="VanChuyens" Relationship="QL_SCMModel.FK_VanChuyen_DV" FromRole="DonViVanChuyen" ToRole="VanChuyen" />
+  </EntityType>
+  <EntityType Name="PhuongTien">
+    <Key>
+      <PropertyRef Name="MaPT" />
+    </Key>
+    <Property Name="MaPT" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="TenPT" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="LoaiPT" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="BienSo" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="MaDV" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="DonViVanChuyen" Relationship="QL_SCMModel.FK_PhuongTien_DV" FromRole="PhuongTien" ToRole="DonViVanChuyen" />
+    <NavigationProperty Name="VanChuyens" Relationship="QL_SCMModel.FK_VanChuyen_PT" FromRole="PhuongTien" ToRole="VanChuyen" />
+  </EntityType>
+  <EntityType Name="VanChuyen">
+    <Key>
+      <PropertyRef Name="MaVC" />
+    </Key>
+    <Property Name="MaVC" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="MaNX" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="MaDV" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="MaPT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="TrangThai" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="NgayGiao" Type="DateTime" Precision="3" />
+    <Property Name="NgayNhan" Type="DateTime" Precision="3" />
+    <NavigationProperty Name="DonViVanChuyen" Relationship="QL_SCMModel.FK_VanChuyen_DV" FromRole="VanChuyen" ToRole="DonViVanChuyen" />
+    <NavigationProperty Name="NhapXuatKho" Relationship="QL_SCMModel.FK_VanChuyen_NhapXuat" FromRole="VanChuyen" ToRole="NhapXuatKho" />
+    <NavigationProperty Name="PhuongTien" Relationship="QL_SCMModel.FK_VanChuyen_PT" FromRole="VanChuyen" ToRole="PhuongTien" />
+  </EntityType>
+  <Association Name="FK_PhuongTien_DV">
+    <End Type="QL_SCMModel.DonViVanChuyen" Role="DonViVanChuyen" Multiplicity="1" />
+    <End Type="QL_SCMModel.PhuongTien" Role="PhuongTien" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DonViVanChuyen">
+        <PropertyRef Name="MaDV" />
+      </Principal>
+      <Dependent Role="PhuongTien">
+        <PropertyRef Name="MaDV" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_VanChuyen_DV">
+    <End Type="QL_SCMModel.DonViVanChuyen" Role="DonViVanChuyen" Multiplicity="1" />
+    <End Type="QL_SCMModel.VanChuyen" Role="VanChuyen" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DonViVanChuyen">
+        <PropertyRef Name="MaDV" />
+      </Principal>
+      <Dependent Role="VanChuyen">
+        <PropertyRef Name="MaDV" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_VanChuyen_NhapXuat">
+    <End Type="QL_SCMModel.NhapXuatKho" Role="NhapXuatKho" Multiplicity="1" />
+    <End Type="QL_SCMModel.VanChuyen" Role="VanChuyen" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NhapXuatKho">
+        <PropertyRef Name="MaNX" />
+      </Principal>
+      <Dependent Role="VanChuyen">
+        <PropertyRef Name="MaNX" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_VanChuyen_PT">
+    <End Type="QL_SCMModel.PhuongTien" Role="PhuongTien" Multiplicity="0..1" />
+    <End Type="QL_SCMModel.VanChuyen" Role="VanChuyen" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PhuongTien">
+        <PropertyRef Name="MaPT" />
+      </Principal>
+      <Dependent Role="VanChuyen">
+        <PropertyRef Name="MaPT" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

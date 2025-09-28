@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="955c5667c5d94e3689c7e90428deb49a" Name="Diagram1" ZoomLevel="66">
+        <EntityTypeShape EntityType="QL_SCMModel.KhachHang" Width="1.5" PointX="8.625" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_SCMModel.NhaCungCap" Width="1.5" PointX="4.25" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QL_SCMModel.SanPham" Width="1.5" PointX="2" PointY="1.5" IsExpanded="true" />
+        <AssociationConnector Association="QL_SCMModel.FK_SanPham_ToTable" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="QL_SCMModel.Kho" Width="1.5" PointX="7" PointY="0.875" />
+        <EntityTypeShape EntityType="QL_SCMModel.ChiTietNX" Width="1.5" PointX="2" PointY="6" />
+        <AssociationConnector Association="QL_SCMModel.FK_ChiTietNX_SP" />
+        <EntityTypeShape EntityType="QL_SCMModel.TonKho" Width="1.5" PointX="4.125" PointY="0.875" />
+        <AssociationConnector Association="QL_SCMModel.FK__TonKho__MaKho__0880433F" />
+        <AssociationConnector Association="QL_SCMModel.FK__TonKho__MaSP__09746778" />
+        <EntityTypeShape EntityType="QL_SCMModel.NhapXuatKho" Width="1.5" PointX="6.25" PointY="4.75" />
+        <AssociationConnector Association="QL_SCMModel.FK_ChiTietNX_NX" />
+        <AssociationConnector Association="QL_SCMModel.FK_NhapXuatKho_ToTable" />
+        <AssociationConnector Association="QL_SCMModel.FK_NX_Kho" />
+        <AssociationConnector Association="QL_SCMModel.FK_NhapXuatKho_ToTable_2" />
+        <AssociationConnector Association="QL_SCMModel.FK_NhapXuatKho_ToTable_1" />
+        <EntityTypeShape EntityType="QL_SCMModel.DonViVanChuyen" Width="1.5" PointX="9.25" PointY="0.875" />
+        <EntityTypeShape EntityType="QL_SCMModel.PhuongTien" Width="1.5" PointX="11.25" PointY="4.375" />
+        <EntityTypeShape EntityType="QL_SCMModel.VanChuyen" Width="1.5" PointX="8.625" PointY="3.75" />
+        <AssociationConnector Association="QL_SCMModel.FK_PhuongTien_DV" />
+        <AssociationConnector Association="QL_SCMModel.FK_VanChuyen_DV" />
+        <AssociationConnector Association="QL_SCMModel.FK_VanChuyen_NhapXuat" />
+        <AssociationConnector Association="QL_SCMModel.FK_VanChuyen_PT" />
+        </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

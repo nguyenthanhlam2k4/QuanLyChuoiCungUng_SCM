@@ -1,0 +1,57 @@
+﻿<Page x:Class="QuanLy_ChuoiCungUng.PageDonHang"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:QuanLy_ChuoiCungUng"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="PageDonHang">
+
+    <Grid Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="3*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="2.5*"/>
+        </Grid.RowDefinitions>
+        <GroupBox Grid.Row="0" Margin="10">
+            <GroupBox.Header>
+                <TextBlock Text="ĐƠN HÀNG" FontSize="20" FontWeight="Bold"/>
+            </GroupBox.Header>
+            <!-- DataGrid phiếu -->
+            <DataGrid x:Name="DG_DonHang" AutoGenerateColumns="False" SelectionChanged="DG_DonHang_SelectionChanged" Margin="0,10,0,0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Mã phiếu" Binding="{Binding MaNX}" Width="*"/>
+                    <DataGridTextColumn Header="Ngày" Binding="{Binding NgayNX}" Width="*"/>
+                    <DataGridTextColumn Header="Loại" Binding="{Binding LoaiNX}" Width="*"/>
+                    <DataGridTextColumn Header="Kho" Binding="{Binding Kho}" Width="*"/>
+                    <DataGridTextColumn Header="Vận chuyển" Binding="{Binding VanChuyen}" Width="*"/>
+                    <!-- thêm cột này -->
+                    <DataGridTextColumn Header="Đối tác" Binding="{Binding TenDoiTac}" Width="*"/>
+                    <DataGridTextColumn Header="Tổng tiền" Binding="{Binding TongTien}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+        </GroupBox>
+        <WrapPanel Grid.Row="1" HorizontalAlignment="Right">
+            <Button  Content="Xóa" x:Name="btn_Xoa" Click="btn_Xoa_Click" Width="100" Margin="10"/>
+            <Button  Content="Thêm" x:Name="btn_Them" Height="25" Width="100" Margin="10" Click="btn_Them_Click"/>
+        </WrapPanel>
+        <GroupBox Grid.Row="2" Margin="10">
+            <GroupBox.Header>
+                <TextBlock Text="📑 CHI TIẾT ĐƠN HÀNG" FontSize="20" FontWeight="Bold"/>
+            </GroupBox.Header>
+            <!-- DataGrid chi tiết sản phẩm -->
+            <DataGrid x:Name="DG_ChiTietNX" AutoGenerateColumns="False" Grid.Row="1" Margin="0,10,0,0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Mã SP" Binding="{Binding MaSP}" Width="*"/>
+                    <DataGridTextColumn Header="Tên SP" Binding="{Binding TenSP}" Width="2*"/>
+                    <DataGridTextColumn Header="Đơn vị" Binding="{Binding DonVi}" Width="*"/>
+                    <DataGridTextColumn Header="Số lượng" Binding="{Binding SoLuong}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+        </GroupBox>
+
+    </Grid>
+</Page>
